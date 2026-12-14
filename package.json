@@ -1,0 +1,62 @@
+{
+  "name": "cross-os-lint",
+  "version": "0.1.0",
+  "description": "Catch Windows/macOS/Linux filename, case-collision, reserved-name, and path-length bugs in CI before they break checkouts. Zero runtime dependencies.",
+  "keywords": [
+    "lint",
+    "filename",
+    "cross-platform",
+    "windows",
+    "macos",
+    "case-collision",
+    "git",
+    "ci",
+    "longpaths",
+    "pre-commit",
+    "cli"
+  ],
+  "homepage": "https://github.com/rasmis1235/cross-os-lint#readme",
+  "bugs": {
+    "url": "https://github.com/rasmis1235/cross-os-lint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rasmis1235/cross-os-lint.git"
+  },
+  "license": "MIT",
+  "author": "Rasmi Ranjan Sahoo",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "bin": {
+    "cross-os-lint": "./dist/esm/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','dist-test']) require('fs').rmSync(d, {recursive: true, force: true})\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-pkg-markers.mjs",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
